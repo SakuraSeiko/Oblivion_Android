@@ -1,5 +1,9 @@
 # The Elder Scrolls IV: Oblivion (PC, 2006) for Android
 
+<table>
+<tr>
+<td width="70%" valign="top">
+
 An unofficial "native" Android port of the original 2006 PC version of *The Elder Scrolls IV: Oblivion* (not Remastered). It should run on any arm64 phone with Vulkan 1.1 and is tested on a Snapdragon device with an Adreno 610 GPU (Retroid Pocket Duo Lite, if anyone is curious).
 
 This repository contains no game code or data. You need your own copy of the PC game, which is used as a basis for the recompilation. Tested using 1.2.0.416 from both Steam and disc installs. 
@@ -8,8 +12,6 @@ Non-OBSE mods and DLC are supported by default.
 
 Discord: http://discord.gg/df3cK2JCqs
 
-#### This is a WIP build!
-
 Youtube link below:
 
 <div align="center">
@@ -17,6 +19,22 @@ Youtube link below:
     <img src="https://img.youtube.com/vi/cWujRxtQTP0/maxresdefault.jpg" width="75%">
   </a>
 </div>
+
+</td>
+<td width="30%" valign="top">
+
+## Download Statistics
+
+Previous versions have been hidden due to the icon the .apk used. Older builds will be made available in the future.
+
+<a href="RELEASES.md"><img src="https://img.shields.io/badge/Release_Notes-View-blue"></a>
+
+<!-- DOWNLOAD_STATS_START -->
+<picture><img src="https://img.shields.io/badge/Release%20Downloads-7%2C088-blue" alt="Release Downloads"></picture>
+<!-- DOWNLOAD_STATS_END -->
+
+</td>
+</table>
 
 ## **Controls (NorthernUI)**
 
