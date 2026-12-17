@@ -36,16 +36,16 @@ Previous versions have been hidden due to the icon the .apk used. Older builds w
 
 | Release | Downloads |
 |---|---:|
-| Version 0.2.6 | 856 |
 | Version 0.2.7 | 1,719 |
-| Version 0.2.4 | 614 |
+| Version 0.2.6 | 856 |
 | Version 0.2.5 | 1,119 |
+| Version 0.2.4 | 614 |
 | Version 0.2.3 | 1,860 |
-| Version 0.1.4 | 381 |
 | Version 0.2.2 | 1,944 |
+| Version 0.1.4 | 381 |
 | Version 0.1.3 | 377 |
-| Test Version | 24 |
 | Version 0.1.2 | 211 |
+| Test Version | 24 |
 
 **Archived downloads: 9,105**
 <!-- DOWNLOAD_STATS_END -->
