@@ -30,6 +30,43 @@ Hotkeys require the [NorthernUI Hotkeys](https://www.nexusmods.com/oblivion/mods
 Please attach `port/log.txt` from your Oblivion folder to any bug report.
 
 
+## Version 0.2.7
+
+Tag: `0.2.7` · Downloads: 1718
+
+# Oblivion for Android 0.2.7
+
+APK: `Oblivion-0.2.7.apk` (arm64-v8a, Android 9+, Vulkan 1.1).
+
+Discord: http://discord.gg/df3cK2JCqs
+
+## New
+- Frame generation and Checkerboard rendering
+- More game settings in the launcher, grouped into the following categories:
+  - Quality
+  - View distance and fading
+  - Distant objects
+  - Water and reflections
+  - Shadows and decals
+
+## Changed
+- Performance work. Most of it went into the main game thread, which is what limits the frame rate:
+  - The game's own multithreading options (particles, face animation, temporary effects, lip-sync loading) are always on.
+  - Faster versions of the game's memory allocator, strings, maths and critical sections.
+  - The GPU skips saving render results that are never read back.
+- Map panning speed no longer depends on the frame rate.
+
+## Fixed
+- NorthernUI ignored the settings in `NorthernUI.ini` and reset them to its defaults, including the camera mode and map pan speed. This also applied to the last 0.2.6 build.
+- (Hopefully) stutters on variable refresh-rate devices.
+
+### Note
+
+Hotkeys require the [NorthernUI Hotkeys](https://www.nexusmods.com/oblivion/mods/51534) addon.
+
+Please attach `port/log.txt` from your Oblivion folder to any bug report.
+
+
 ## Version 0.2.4
 
 Tag: `0.2.4` · Downloads: 614
