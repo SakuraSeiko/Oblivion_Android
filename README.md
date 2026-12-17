@@ -30,24 +30,14 @@ Previous versions have been hidden due to the icon the .apk used. Older builds w
 <a href="RELEASES.md"><img src="https://img.shields.io/badge/Release_Notes-View-blue"></a>
 
 <!-- DOWNLOAD_STATS_START -->
-<picture><img src="https://img.shields.io/badge/Release%20Downloads-9%2C104-blue" alt="Release Downloads"></picture>
-
-**Latest version: Version 0.2.8**
-
-### Published Releases
-
-| Release | Downloads |
-|---|---:|
-| Version 0.2.8 | 0 |
-
-**Published downloads: 0**
+<picture><img src="https://img.shields.io/badge/Archived%20Downloads-9%2C105-blue" alt="Archived Downloads"></picture>
 
 ### Archived Releases
 
 | Release | Downloads |
 |---|---:|
 | Version 0.2.6 | 856 |
-| Version 0.2.7 | 1,718 |
+| Version 0.2.7 | 1,719 |
 | Version 0.2.4 | 614 |
 | Version 0.2.5 | 1,119 |
 | Version 0.2.3 | 1,860 |
@@ -57,9 +47,7 @@ Previous versions have been hidden due to the icon the .apk used. Older builds w
 | Test Version | 24 |
 | Version 0.1.2 | 211 |
 
-**Archived downloads: 9,104**
-
-**Total downloads: 9,104**
+**Archived downloads: 9,105**
 <!-- DOWNLOAD_STATS_END -->
 
 </td>
