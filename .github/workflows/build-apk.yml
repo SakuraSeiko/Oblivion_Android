@@ -9,7 +9,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
+
+      - name: Sync submodules
+        run: |
+          git submodule sync --recursive
+          git submodule update --init --recursive --force || true
+          git submodule status --recursive || true
 
       - uses: actions/setup-java@v4
         with:
@@ -22,7 +28,10 @@ jobs:
           ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
-          NDK_PKG=$("$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -oE 'ndk;[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)
+          NDK_PKG=$("$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -oE 'ndk;2[67]\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)
+          if [ -z "$NDK_PKG" ]; then
+            NDK_PKG=$("$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -oE 'ndk;[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)
+          fi
           echo "Installing $NDK_PKG and cmake;3.22.1"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "$NDK_PKG" "cmake;3.22.1"
           NDK_VER="${NDK_PKG#ndk;}"
@@ -37,7 +46,13 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug -PndkVersion="$NDK_VER" --no-daemon
+          ./gradlew assembleDebug -PndkVersion="$NDK_VER" --no-daemon || {
+            echo "=== game/CMakeLists.txt ==="
+            nl -ba app/jni/game/CMakeLists.txt 2>/dev/null || find . -maxdepth 4 -path "*game/CMakeLists.txt" -exec head -n 60 {} +
+            echo "=== Submodule / lbgen check ==="
+            find .. -maxdepth 4 -iname "*lbgen*" 2>/dev/null || true
+            exit 1
+          }
 
       - uses: actions/upload-artifact@v4
         with:
