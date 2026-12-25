@@ -364,12 +364,7 @@ public class LauncherActivity extends Activity {
         else if (!esm.canRead()) bad.add("cannot read Data/Oblivion.esm");
         File exe = findCi(d, "Oblivion.exe");
         if (exe == null) bad.add("Oblivion.exe missing");
-        else {
-            String got = sha1(exe);
-            if (got == null) bad.add("cannot read Oblivion.exe");
-            else if (!got.equals(SHA_OBLIVION_STEAM) && !got.equals(SHA_OBLIVION_UNPACKED))
-                bad.add("Oblivion.exe is not 1.2.0.416 as tested (SHA-1 " + got.substring(0, 8) + ")");
-        }
+        else if (!exe.canRead()) bad.add("cannot read Oblivion.exe");
         for (String n : new String[] {"d3dx9_27.dll", "binkw32.dll"})
             if (findCi(d, n) == null) bad.add(n + " missing");
         return bad;
